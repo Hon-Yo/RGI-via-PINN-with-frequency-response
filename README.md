@@ -60,6 +60,9 @@ uv run main.py train runs/synthetic/dataset.json runs/pretrain --config runs/con
 uv run main.py evaluate runs/synthetic/dataset.json runs/pretrain/best.pt runs/synthetic-test
 ```
 
+For public impulse-response pretraining, see [External impulse response data](imported-data/README.md).
+See [preliminary results](RESULTS.md) for the laptop-only and external-pretraining baselines.
+
 After collecting and annotating takes:
 
 ```sh
@@ -87,6 +90,7 @@ Reuse the same `--split-file`, initialization, seed, audio settings, and trainin
 
 - Export three WAVs: `sweep.wav` is the generated Audacity sine sweep track by itself (the input sent to the speaker); `take.wav` is the laptop mic recording made while that sweep plays uncovered in the room; `covered.wav` is a separate mic recording while the same sweep plays with the laptop covered. Export the mic tracks separately, not mixed with the generated track. Retain silence and the reverberation tail. Do not normalize, EQ, denoise or subtract the raw WAVs. Use the same routing and gain and keep original channels (zero-based indices).
 - `isolated` means one active speaker. `coherent` means all active speakers play scaled copies of the same sweep. Use signed linear `gains` and registered XYZ for each speaker; different waveforms per speaker are not handled by the single-input deconvolution. Select a stable recording channel.
+  Use `routing: "unknown"` only for supervised takes without registered source/mic coordinates. A laptop placement alone is not a physics-ready pose.
 - Record metric geometry in a consistent device-oriented frame when possible (e.g. microphone projected to XY origin, x along laptop heading, z up, a documented z datum). Apply the same registration to the source/mic positions. Inference does not get a separate pose input; a magnitude response does not generally identify an arbitrary global origin/orientation. Evaluation uses the annotated frame with no alignment or symmetry bonus.
 - Save a closed-shell annotation as an **implicitly closed, CCW** XY footprint with no repeated endpoint or redundant collinear vertices. The wall between each vertex and its successor is one slot. Trace wall-attached protrusions as part of this boundary. Record freestanding pillars separately and exclude furniture. All elevations below are absolute z in meters.
 

@@ -11,3 +11,11 @@ wheels/
 
 # Generated datasets, checkpoints and reports
 runs/
+
+# Local recordings; the GitHub repository is public.
+/capture/**/*.wav
+/capture/**/*.WAV
+
+# Keep third-party recordings, meshes and generated features local.
+/imported-data/*/raw/
+/imported-data/*/prepared/

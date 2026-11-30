@@ -6,6 +6,7 @@ from pathlib import Path
 from rgi.audio import process_wavs, save_feature
 from rgi.config import Config, read_json, write_json
 from rgi.data import generate_synthetic, preprocess, reference_feature, split_rooms
+from rgi.rir_data import import_rir_datasets
 from rgi.diagnostics import physics_check, pilot
 from rgi.pipeline import evaluate, infer, train
 from rgi.report import plot_scan_shell
@@ -34,6 +35,11 @@ def parser():
     measured.add_argument("manifest", type=Path)
     measured.add_argument("output", type=Path)
     measured.add_argument("--config", type=Path)
+
+    rir = commands.add_parser("import-rirs", help="prepare published impulse responses with surveyed shell labels")
+    rir.add_argument("output", type=Path)
+    rir.add_argument("manifests", type=Path, nargs="+", help="one or more local RIR source manifests")
+    rir.add_argument("--config", type=Path)
 
     scan = commands.add_parser("obj-to-shell", help="extract a room-shell label from a registered OBJ")
     scan.add_argument("obj", type=Path)
@@ -103,6 +109,9 @@ def main():
             write_json(args.output, Config().to_dict())
         elif args.command == "preprocess":
             print(f"Processed {preprocess(args.manifest, args.output, Config.load(args.config))} measurements")
+        elif args.command == "import-rirs":
+            count = import_rir_datasets(args.manifests, args.output, Config.load(args.config))
+            print(f"Imported {count} impulse responses: {args.output / 'dataset.json'}")
         elif args.command == "obj-to-shell":
             if args.output.suffix.lower() != ".json":
                 raise ValueError("shell output must have the .json extension")

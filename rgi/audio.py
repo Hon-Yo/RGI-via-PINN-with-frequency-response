@@ -209,7 +209,7 @@ def spectral_magnitude(transfer: np.ndarray, mask: np.ndarray, config: AudioConf
 
 
 def _read_channel(
-    path: str | Path, channel: int, expected_rate: int | None, config: AudioConfig,
+    path: str | Path, channel: int, expected_rate: int | None, config: AudioConfig, *, check_clipping: bool = True,
 ) -> tuple[np.ndarray, dict]:
     if not _is_integer(channel) or channel < 0:
         raise ValueError(f"{path}: channel must be a nonnegative integer")
@@ -239,7 +239,7 @@ def _read_channel(
     if not np.isfinite(samples).all():
         raise ValueError(f"{path}: selected channel contains nonfinite samples")
     peak = float(np.max(np.abs(samples)))
-    if peak >= config.clipping_peak or at_positive_rail:
+    if check_clipping and (peak >= config.clipping_peak or at_positive_rail):
         raise ValueError(f"{path}: selected channel is clipped or near full scale (peak {peak:.4g})")
     rms = float(samples.std())
     if rms < config.min_signal_rms:
@@ -254,6 +254,33 @@ def _read_channel(
         samples = signal.resample_poly(samples, config.sample_rate // divisor, rate // divisor)
     metadata["resampled_samples"] = int(samples.size)
     return samples, metadata
+
+
+def process_rir(path: Path, config: AudioConfig, *, channel: int, arrival_seconds: float | None = None) -> Feature:
+    """Transform a published RIR, not a sweep recording; preserve its calibration provenance separately."""
+    samples, metadata = _read_channel(path, channel, None, config, check_clipping=False)
+    if arrival_seconds is None:
+        arrival = int(np.argmax(np.abs(samples)))
+    else:
+        if not np.isfinite(arrival_seconds) or not 0 <= arrival_seconds < len(samples) / config.sample_rate:
+            raise ValueError("RIR arrival must be within the signal")
+        arrival = round(arrival_seconds * config.sample_rate)
+        if arrival >= len(samples):
+            raise ValueError("RIR arrival must be within the signal")
+    start = arrival - config.pre_arrival_samples
+    stop = start + config.rir_samples
+    if stop <= arrival or stop > len(samples):
+        raise ValueError("published RIR does not cover the configured window after its arrival")
+    rir = np.zeros(config.rir_samples)
+    rir[max(0, -start):] = samples[max(0, start):stop]
+    transfer = spectrum_from_rir(rir, config)
+    grid = config.frequency_hz
+    valid = grid <= metadata["sample_rate"] / 2
+    return Feature(grid, spectral_magnitude(transfer, valid, config), valid, transfer.real, transfer.imag,
+                   impulse_response=rir, timing_reference_seconds=arrival / config.sample_rate,
+                   rir_start_seconds=start / config.sample_rate,
+                   diagnostics={**metadata, "input": "published_rir",
+                                "arrival_basis": "manifest marker" if arrival_seconds is not None else "strongest peak"})
 
 
 def _apply_calibration(

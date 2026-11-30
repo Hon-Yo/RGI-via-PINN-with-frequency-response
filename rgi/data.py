@@ -54,8 +54,11 @@ def _validate_record(record):
             raise ValueError(f"missing {group} fields: {', '.join(sorted(missing))}")
     if record["geometry"]["winding"] != "CCW" or not record["geometry"]["meters_per_scan_unit"] > 0:
         raise ValueError("geometry must have known metric scale and CCW footprint order")
-    if record["device"]["routing"] not in ("isolated", "coherent"):
-        raise ValueError("routing must be isolated or coherent (all active speakers play the same waveform)")
+    routing = record["device"]["routing"]
+    if routing not in ("isolated", "coherent") and not (
+        routing == "unknown" and not record["pose"]["physics_approved"] and record["pose"]["receiver"] is None
+    ):
+        raise ValueError("routing must be isolated or coherent (or explicitly unknown for unregistered supervised takes)")
     audio = record["audio"]
     if not (0 <= audio["sweep_start_hz"] < audio["sweep_end_hz"] <= audio["excitation_rate"] / 2
             and 0 < audio["sweep_duration_s"] < audio["recording_duration_s"]):

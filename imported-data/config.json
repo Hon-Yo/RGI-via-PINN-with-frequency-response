@@ -1,0 +1,12 @@
+{
+  "audio": {
+    "sample_rate": 48000,
+    "f_min": 300,
+    "f_max": 4200,
+    "frequency_step_hz": 10,
+    "rir_seconds": 0.25,
+    "pre_arrival_seconds": 0.02,
+    "taper_seconds": 0.04,
+    "remove_scalar_level": true
+  }
+}
