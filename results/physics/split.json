@@ -1,0 +1,19 @@
+{
+  "train": [
+    "room01",
+    "room03",
+    "room04",
+    "room06",
+    "room07",
+    "room11",
+    "room12"
+  ],
+  "validation": [
+    "room02",
+    "room08"
+  ],
+  "test": [
+    "room05",
+    "room09"
+  ]
+}

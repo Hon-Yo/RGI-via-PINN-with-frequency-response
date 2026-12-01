@@ -1,0 +1,3042 @@
+[
+  {
+    "epoch": 1,
+    "threshold": 0.45000000000000007,
+    "validation": {
+      "angle_mae_deg": 7.914791803339022,
+      "plane_offset_mae_m": 4.066831080932416,
+      "wall_count_error": 6.0,
+      "height_error_m": 1.8907837678657438,
+      "footprint_iou_all": 0.0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.5,
+      "presence_recall": 1.0,
+      "presence_f1": 0.65
+    },
+    "train_losses": {
+      "plane": 2.1486519234521047,
+      "presence": 0.6901583756719317,
+      "boundary": 1.4270562955311366,
+      "height": 2.149967908859253,
+      "supervised": 6.415834290640695,
+      "total": 6.415834290640695
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 2,
+    "threshold": 0.45000000000000007,
+    "validation": {
+      "angle_mae_deg": 7.835999506911183,
+      "plane_offset_mae_m": 4.042924024330232,
+      "wall_count_error": 6.0,
+      "height_error_m": 1.850892147699144,
+      "footprint_iou_all": 0.0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.5,
+      "presence_recall": 1.0,
+      "presence_f1": 0.65
+    },
+    "train_losses": {
+      "plane": 2.122656856264387,
+      "presence": 0.6865613801138741,
+      "boundary": 1.4004196269171578,
+      "height": 2.1098735673086986,
+      "supervised": 6.319511345454624,
+      "total": 6.319511345454624
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 3,
+    "threshold": 0.45000000000000007,
+    "validation": {
+      "angle_mae_deg": 7.490129598559786,
+      "plane_offset_mae_m": 3.990694275757078,
+      "wall_count_error": 6.0,
+      "height_error_m": 1.7588401974157954,
+      "footprint_iou_all": 0.0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.5,
+      "presence_recall": 1.0,
+      "presence_f1": 0.65
+    },
+    "train_losses": {
+      "plane": 2.083183135305132,
+      "presence": 0.6793040122304644,
+      "boundary": 1.3627769606454032,
+      "height": 2.0615639005388533,
+      "supervised": 6.186828204563686,
+      "total": 6.186828204563686
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 4,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 6.776797921365199,
+      "plane_offset_mae_m": 3.878085067020975,
+      "wall_count_error": 2.0,
+      "height_error_m": 1.5455097134204174,
+      "footprint_iou_all": 0.0038231811981734886,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.0038231811981734886,
+      "presence_precision": 1.0,
+      "presence_recall": 0.75,
+      "presence_f1": 0.8333333333333333
+    },
+    "train_losses": {
+      "plane": 1.9976667676653181,
+      "presence": 0.6632441708019802,
+      "boundary": 1.2898299864360265,
+      "height": 1.9469232388905116,
+      "supervised": 5.897664274488177,
+      "total": 5.897664274488177
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 5,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 6.199137025312851,
+      "plane_offset_mae_m": 3.6160142919889315,
+      "wall_count_error": 3.5,
+      "height_error_m": 1.0375052175463702,
+      "footprint_iou_all": 0.023701581728386576,
+      "validity_rate": 0.5,
+      "footprint_iou_valid": 0.04740316345677315,
+      "presence_precision": 0.75,
+      "presence_recall": 0.3125,
+      "presence_f1": 0.43939393939393934
+    },
+    "train_losses": {
+      "plane": 1.8400391169956751,
+      "presence": 0.6511002097811017,
+      "boundary": 1.2294429200036185,
+      "height": 1.6752087218420846,
+      "supervised": 5.395790781293597,
+      "total": 5.395790781293597
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 6,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 8.989585672117801,
+      "plane_offset_mae_m": 3.1515616848974153,
+      "wall_count_error": 2.5,
+      "height_error_m": 0.27731402712151754,
+      "footprint_iou_all": 0.09169470564077481,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.09169470564077481,
+      "presence_precision": 0.8333333333333333,
+      "presence_recall": 0.5,
+      "presence_f1": 0.6190476190476191
+    },
+    "train_losses": {
+      "plane": 1.5702014820916312,
+      "presence": 0.6267407962254116,
+      "boundary": 1.0384246451514108,
+      "height": 1.111055314540863,
+      "supervised": 4.346422365733555,
+      "total": 4.346422365733555
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 7,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 18.068359641328556,
+      "plane_offset_mae_m": 2.6550616314544007,
+      "wall_count_error": 2.0,
+      "height_error_m": 1.4759295539020036,
+      "footprint_iou_all": 0.18857472656587482,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.18857472656587482,
+      "presence_precision": 0.875,
+      "presence_recall": 0.625,
+      "presence_f1": 0.7083333333333333
+    },
+    "train_losses": {
+      "plane": 1.2682518703596932,
+      "presence": 0.5968129209109715,
+      "boundary": 0.9329504115240914,
+      "height": 1.066609365599496,
+      "supervised": 3.864624636513846,
+      "total": 3.864624636513846
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 8,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 21.95682613689837,
+      "plane_offset_mae_m": 2.4674073266706094,
+      "wall_count_error": 2.0,
+      "height_error_m": 1.3242212266682123,
+      "footprint_iou_all": 0.21832729979003926,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.21832729979003926,
+      "presence_precision": 0.875,
+      "presence_recall": 0.625,
+      "presence_f1": 0.7083333333333333
+    },
+    "train_losses": {
+      "plane": 1.018283486366272,
+      "presence": 0.579787382057735,
+      "boundary": 1.2700035912649972,
+      "height": 1.4911518267222814,
+      "supervised": 4.359226431165423,
+      "total": 4.359226431165423
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 9,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 20.912876779077955,
+      "plane_offset_mae_m": 2.5158805802839472,
+      "wall_count_error": 3.5,
+      "height_error_m": 0.5860604041276907,
+      "footprint_iou_all": 0.181145539664603,
+      "validity_rate": 0.5,
+      "footprint_iou_valid": 0.362291079329206,
+      "presence_precision": 1.0,
+      "presence_recall": 0.4375,
+      "presence_f1": 0.606060606060606
+    },
+    "train_losses": {
+      "plane": 0.9674416099275861,
+      "presence": 0.5621853300503322,
+      "boundary": 0.9901720711163112,
+      "height": 1.2688265102250236,
+      "supervised": 3.788625410624913,
+      "total": 3.788625410624913
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 10,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 19.87597782804411,
+      "plane_offset_mae_m": 2.5413103205410428,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.16564985299691903,
+      "footprint_iou_all": 0.24631591060872937,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.24631591060872937,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.9486226950372968,
+      "presence": 0.5425863265991211,
+      "boundary": 0.896922128541129,
+      "height": 0.7515959824834552,
+      "supervised": 3.1397271496909007,
+      "total": 3.1397271496909007
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 11,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 19.764593642964147,
+      "plane_offset_mae_m": 2.394599998826407,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.11243959078774202,
+      "footprint_iou_all": 0.25843202226356987,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.25843202226356987,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.9345617294311523,
+      "presence": 0.5455037440572467,
+      "boundary": 0.7373841830662319,
+      "height": 0.5505655322756086,
+      "supervised": 2.7680151803152904,
+      "total": 2.7680151803152904
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 12,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 21.50280475296777,
+      "plane_offset_mae_m": 2.1542266069355085,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.08076950097665536,
+      "footprint_iou_all": 0.2643048247498162,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2643048247498162,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.8678341422762189,
+      "presence": 0.5498072079249791,
+      "boundary": 0.7349345002855573,
+      "height": 0.5544545905930656,
+      "supervised": 2.7070302622658864,
+      "total": 2.7070302622658864
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 13,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 25.220775225702965,
+      "plane_offset_mae_m": 1.7236777446142062,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.1780572415350412,
+      "footprint_iou_all": 0.21137112088974586,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.21137112088974586,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.8224453840936933,
+      "presence": 0.5761668256350926,
+      "boundary": 0.6597750868116107,
+      "height": 0.5041518764836448,
+      "supervised": 2.5625392368861606,
+      "total": 2.5625392368861606
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 14,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 25.712281602114345,
+      "plane_offset_mae_m": 1.4850553139709253,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.2685471729396318,
+      "footprint_iou_all": 0.21715316912582,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.21715316912582,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.6692927990640912,
+      "presence": 0.6682609149387905,
+      "boundary": 0.7288171478680202,
+      "height": 0.41130986383983065,
+      "supervised": 2.4776807853153775,
+      "total": 2.4776807853153775
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 15,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.92629762082018,
+      "plane_offset_mae_m": 1.3805156888875139,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.2095039629398321,
+      "footprint_iou_all": 0.29074750275879035,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.29074750275879035,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.6629169753619603,
+      "presence": 0.7422035762241909,
+      "boundary": 0.7129458018711635,
+      "height": 0.45725165946143015,
+      "supervised": 2.57531806400844,
+      "total": 2.57531806400844
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 16,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.386034711626266,
+      "plane_offset_mae_m": 1.4253208803447854,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.031226974630501392,
+      "footprint_iou_all": 0.36190950605036837,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36190950605036837,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.6159379737717765,
+      "presence": 0.6888718008995056,
+      "boundary": 0.5033172283853803,
+      "height": 0.39692814009530203,
+      "supervised": 2.205055202756609,
+      "total": 2.205055202756609
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 17,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 25.089264442301328,
+      "plane_offset_mae_m": 1.397907176843561,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.05729255517735732,
+      "footprint_iou_all": 0.375591104781783,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.375591104781783,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5625,
+      "presence_f1": 0.7012987012987013
+    },
+    "train_losses": {
+      "plane": 0.5640732475689479,
+      "presence": 0.6552624191556659,
+      "boundary": 0.4250219890049526,
+      "height": 0.4079177273171289,
+      "supervised": 2.052275436265128,
+      "total": 2.052275436265128
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 18,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 25.786817822057113,
+      "plane_offset_mae_m": 1.3125399815353525,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.07527752658143294,
+      "footprint_iou_all": 0.3636805146989248,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3636805146989248,
+      "presence_precision": 1.0,
+      "presence_recall": 0.75,
+      "presence_f1": 0.8333333333333333
+    },
+    "train_losses": {
+      "plane": 0.5666063938822065,
+      "presence": 0.6649168133735657,
+      "boundary": 0.4090171754360199,
+      "height": 0.4137290801320757,
+      "supervised": 2.054269415991647,
+      "total": 2.054269415991647
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 19,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 27.21924958923097,
+      "plane_offset_mae_m": 1.1521435221955756,
+      "wall_count_error": 1.5,
+      "height_error_m": 0.2339862727580999,
+      "footprint_iou_all": 0.21655425265533257,
+      "validity_rate": 0.5,
+      "footprint_iou_valid": 0.43310850531066514,
+      "presence_precision": 0.9,
+      "presence_recall": 0.875,
+      "presence_f1": 0.873015873015873
+    },
+    "train_losses": {
+      "plane": 0.5831102899142674,
+      "presence": 0.6820785743849618,
+      "boundary": 0.3816863937037332,
+      "height": 0.3937032563345773,
+      "supervised": 2.0405785015651157,
+      "total": 2.0405785015651157
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 20,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 21.484826360285957,
+      "plane_offset_mae_m": 1.3533561577524018,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.10306843062653792,
+      "footprint_iou_all": 0.0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.8333333333333333,
+      "presence_recall": 0.875,
+      "presence_f1": 0.8285714285714285
+    },
+    "train_losses": {
+      "plane": 0.5883521395070213,
+      "presence": 0.6674468857901437,
+      "boundary": 0.2802021013838904,
+      "height": 0.38413600410733906,
+      "supervised": 1.9201370647975378,
+      "total": 1.9201370647975378
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 21,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 21.226739007706847,
+      "plane_offset_mae_m": 1.3804179856714545,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.11297877756669772,
+      "footprint_iou_all": 0.33430151326070584,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33430151326070584,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.5296037026814052,
+      "presence": 0.6109260150364467,
+      "boundary": 0.22369672783783504,
+      "height": 0.3464397064277104,
+      "supervised": 1.7106661626270838,
+      "total": 1.7106661626270838
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 22,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 21.661698921900157,
+      "plane_offset_mae_m": 1.342258616646075,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.12639032984361398,
+      "footprint_iou_all": 0.33719281392696504,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33719281392696504,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.5000858902931213,
+      "presence": 0.5752312966755458,
+      "boundary": 0.1679903950010027,
+      "height": 0.3472408482006618,
+      "supervised": 1.5905484472002303,
+      "total": 1.5905484472002303
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 23,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.38826357567966,
+      "plane_offset_mae_m": 1.2846655029994114,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.1611522206126188,
+      "footprint_iou_all": 0.3372251463959948,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3372251463959948,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.5037051950182233,
+      "presence": 0.5462819806167057,
+      "boundary": 0.11888754687138967,
+      "height": 0.36658155492373873,
+      "supervised": 1.5354562146323067,
+      "total": 1.5354562146323067
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 24,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 23.60102140578939,
+      "plane_offset_mae_m": 1.2570312024750425,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.16319031575903642,
+      "footprint_iou_all": 0.33667347505004575,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33667347505004575,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.5019852561610085,
+      "presence": 0.5210058433668954,
+      "boundary": 0.0862644367984363,
+      "height": 0.3317245032106127,
+      "supervised": 1.440980110849653,
+      "total": 1.440980110849653
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 25,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.512474474469677,
+      "plane_offset_mae_m": 1.2843061850713244,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.13858772879257453,
+      "footprint_iou_all": 0.3132494186766731,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3132494186766731,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.47944994057927814,
+      "presence": 0.510139695235661,
+      "boundary": 0.06992853113583156,
+      "height": 0.32688411857400623,
+      "supervised": 1.3864022833960397,
+      "total": 1.3864022833960397
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 26,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 23.899399974457694,
+      "plane_offset_mae_m": 1.3063070976204494,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.1423563758821751,
+      "footprint_iou_all": 0.3042520850520405,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3042520850520405,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.4951175962175642,
+      "presence": 0.49413080726351055,
+      "boundary": 0.06193817194019045,
+      "height": 0.28806043203387943,
+      "supervised": 1.3392470223563058,
+      "total": 1.3392470223563058
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 27,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 22.711270241611643,
+      "plane_offset_mae_m": 1.246450812539985,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.14526695450558913,
+      "footprint_iou_all": 0.33095579864870617,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33095579864870617,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.48324285660471233,
+      "presence": 0.48336645535060335,
+      "boundary": 0.05510067833321435,
+      "height": 0.2825715648276465,
+      "supervised": 1.304281575339181,
+      "total": 1.304281575339181
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 28,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 28.807342063234643,
+      "plane_offset_mae_m": 1.028015365750031,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.2005303234814142,
+      "footprint_iou_all": 0.3098492716152293,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3098492716152293,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.4811850019863674,
+      "presence": 0.47069062505449566,
+      "boundary": 0.04115238093904087,
+      "height": 0.25811824202537537,
+      "supervised": 1.2511462484087263,
+      "total": 1.2511462484087263
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 29,
+    "threshold": 0.7000000000000002,
+    "validation": {
+      "angle_mae_deg": 28.211130309108757,
+      "plane_offset_mae_m": 1.0719030778114362,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.15055272420659316,
+      "footprint_iou_all": 0.29162882082844993,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.29162882082844993,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.5430819477353778,
+      "presence": 0.4933625842843737,
+      "boundary": 0.03163382224738598,
+      "height": 0.29649307472365244,
+      "supervised": 1.3645714351109095,
+      "total": 1.3645714351109095
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 30,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 22.00885519765076,
+      "plane_offset_mae_m": 1.259145606440145,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.1529213792623545,
+      "footprint_iou_all": 0.2640071392970166,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2640071392970166,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.4781487967286791,
+      "presence": 0.46647522279194426,
+      "boundary": 0.030423449086291448,
+      "height": 0.25402471848896574,
+      "supervised": 1.2290722642626082,
+      "total": 1.2290722642626082
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 31,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 22.395238656893657,
+      "plane_offset_mae_m": 1.3081600626610475,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.1496843553127314,
+      "footprint_iou_all": 0.25599839795843166,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.25599839795843166,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.452578889472144,
+      "presence": 0.4604425813470568,
+      "boundary": 0.033171524958951135,
+      "height": 0.27793667146137785,
+      "supervised": 1.2241296768188477,
+      "total": 1.2241296768188477
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 32,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 21.061576370084722,
+      "plane_offset_mae_m": 1.2984791727649303,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.16632060082838285,
+      "footprint_iou_all": 0.26231748312553194,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.26231748312553194,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.449414529970714,
+      "presence": 0.4614108886037554,
+      "boundary": 0.030534953943320682,
+      "height": 0.2604250641805785,
+      "supervised": 1.2017854281834193,
+      "total": 1.2017854281834193
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 33,
+    "threshold": 0.7500000000000002,
+    "validation": {
+      "angle_mae_deg": 20.3667981814092,
+      "plane_offset_mae_m": 1.378902059994291,
+      "wall_count_error": 3.0,
+      "height_error_m": 0.1349530524553324,
+      "footprint_iou_all": 0.2565980226887633,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2565980226887633,
+      "presence_precision": 0.6666666666666666,
+      "presence_recall": 0.3125,
+      "presence_f1": 0.41558441558441556
+    },
+    "train_losses": {
+      "plane": 0.45359512737819124,
+      "presence": 0.5061666241713932,
+      "boundary": 0.0876764612538474,
+      "height": 0.2653862578528268,
+      "supervised": 1.3128244706562586,
+      "total": 1.3128244706562586
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 34,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 20.35443956427205,
+      "plane_offset_mae_m": 1.3213783916276558,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.20727072591171014,
+      "footprint_iou_all": 0.2672034362052318,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2672034362052318,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.4459949178355081,
+      "presence": 0.5032273190362113,
+      "boundary": 0.08724761355136122,
+      "height": 0.2339207088308675,
+      "supervised": 1.2703905616487776,
+      "total": 1.2703905616487776
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 35,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 19.707043987693062,
+      "plane_offset_mae_m": 1.346843311489062,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.18622616240963685,
+      "footprint_iou_all": 0.2569017662389177,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2569017662389177,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.432303535086768,
+      "presence": 0.4620485007762909,
+      "boundary": 0.02539784780570439,
+      "height": 0.2841950697558267,
+      "supervised": 1.2039449725832259,
+      "total": 1.2039449725832259
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 36,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 19.97665536010279,
+      "plane_offset_mae_m": 1.4219001754681835,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.10489078862383616,
+      "footprint_iou_all": 0.22867233674240667,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.22867233674240667,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.41456399645124165,
+      "presence": 0.5072942163263049,
+      "boundary": 0.0715762163911547,
+      "height": 0.2574764447552817,
+      "supervised": 1.2509109463010515,
+      "total": 1.2509109463010515
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 37,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.962424280621548,
+      "plane_offset_mae_m": 1.2342087160055204,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3010664594380592,
+      "footprint_iou_all": 0.25224346602033715,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.25224346602033715,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.42375016638210844,
+      "presence": 0.5018265928540911,
+      "boundary": 0.06763143890670367,
+      "height": 0.23053457055773055,
+      "supervised": 1.2237427745546614,
+      "total": 1.2237427745546614
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 38,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 24.303566557553875,
+      "plane_offset_mae_m": 1.2248285989467664,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.33455689558968293,
+      "footprint_iou_all": 0.2537019820915108,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.2537019820915108,
+      "presence_precision": 0.625,
+      "presence_recall": 0.375,
+      "presence_f1": 0.4583333333333333
+    },
+    "train_losses": {
+      "plane": 0.40939407689230783,
+      "presence": 0.49650892189570833,
+      "boundary": 0.05217644678694861,
+      "height": 0.2137554373059954,
+      "supervised": 1.1718348605292184,
+      "total": 1.1718348605292184
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 39,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 18.121042137409344,
+      "plane_offset_mae_m": 1.3653783357731322,
+      "wall_count_error": 1.5,
+      "height_error_m": 0.2549967740683292,
+      "footprint_iou_all": 0.07858485606708278,
+      "validity_rate": 0.5,
+      "footprint_iou_valid": 0.15716971213416556,
+      "presence_precision": 0.625,
+      "presence_recall": 0.4375,
+      "presence_f1": 0.5096153846153846
+    },
+    "train_losses": {
+      "plane": 0.3824832226548876,
+      "presence": 0.4914813382284982,
+      "boundary": 0.04956571345350572,
+      "height": 0.15972129361970083,
+      "supervised": 1.0832515358924866,
+      "total": 1.0832515358924866
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 40,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 16.99568654276853,
+      "plane_offset_mae_m": 1.3419416382821532,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.2624812343178724,
+      "footprint_iou_all": 0.33530716272283356,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33530716272283356,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.3787838774068015,
+      "presence": 0.481571831873485,
+      "boundary": 0.04390715115836689,
+      "height": 0.14649404904672078,
+      "supervised": 1.050756914275033,
+      "total": 1.050756914275033
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 41,
+    "threshold": 0.6500000000000001,
+    "validation": {
+      "angle_mae_deg": 16.57507547739775,
+      "plane_offset_mae_m": 1.2898285686533222,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.2879421723096107,
+      "footprint_iou_all": 0.3542826534642144,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3542826534642144,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.34786455971854074,
+      "presence": 0.4758232661655971,
+      "boundary": 0.04001536113875253,
+      "height": 0.13253186430249894,
+      "supervised": 0.9962350300380162,
+      "total": 0.9962350300380162
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 42,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 15.967345586283642,
+      "plane_offset_mae_m": 1.233940435033725,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3453849286793207,
+      "footprint_iou_all": 0.37973074604078216,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.37973074604078216,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.33779941286359516,
+      "presence": 0.4707137772015163,
+      "boundary": 0.03559737226792744,
+      "height": 0.11827879079750606,
+      "supervised": 0.9623892988477435,
+      "total": 0.9623892988477435
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 43,
+    "threshold": 0.6000000000000001,
+    "validation": {
+      "angle_mae_deg": 21.47516839770288,
+      "plane_offset_mae_m": 1.168827897126905,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.26817054422781217,
+      "footprint_iou_all": 0.36314041388974555,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36314041388974555,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.3378549005304064,
+      "presence": 0.46586963534355164,
+      "boundary": 0.03035122701632125,
+      "height": 0.12656592577695847,
+      "supervised": 0.960641690662929,
+      "total": 0.960641690662929
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 44,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 21.71893347844221,
+      "plane_offset_mae_m": 1.1907523555710235,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.24088967526540506,
+      "footprint_iou_all": 0.35237262284300763,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.35237262284300763,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.329666976417814,
+      "presence": 0.46074394243104116,
+      "boundary": 0.03145248921854155,
+      "height": 0.16649908678872244,
+      "supervised": 0.9883625166756767,
+      "total": 0.9883625166756767
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 45,
+    "threshold": 0.55,
+    "validation": {
+      "angle_mae_deg": 21.24251819240318,
+      "plane_offset_mae_m": 1.0908352595732813,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.4534570605514978,
+      "footprint_iou_all": 0.3909937899817584,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3909937899817584,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.30117693543434143,
+      "presence": 0.4600686090333121,
+      "boundary": 0.02903380457844053,
+      "height": 0.12483873537608556,
+      "supervised": 0.9151180812290737,
+      "total": 0.9151180812290737
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 46,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 15.911750517297211,
+      "plane_offset_mae_m": 1.3208075223519722,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.31732217902526605,
+      "footprint_iou_all": 0.35114329033075586,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.35114329033075586,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.31545042991638184,
+      "presence": 0.45518122400556293,
+      "boundary": 0.023458175095064298,
+      "height": 0.1548020371368953,
+      "supervised": 0.9488918951579502,
+      "total": 0.9488918951579502
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 47,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 21.834461312276034,
+      "plane_offset_mae_m": 1.15982620995783,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.39868979463562715,
+      "footprint_iou_all": 0.3670971885602005,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3670971885602005,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.3278263935020992,
+      "presence": 0.4514807036944798,
+      "boundary": 0.029400330036878586,
+      "height": 0.14189570077827998,
+      "supervised": 0.9506031445094517,
+      "total": 0.9506031445094517
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 48,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 29.792523703874092,
+      "plane_offset_mae_m": 0.9054620511916698,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.5232077495215868,
+      "footprint_iou_all": 0.4020874142263784,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.4020874142263784,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.294804504939488,
+      "presence": 0.44947760871478487,
+      "boundary": 0.02365967704515372,
+      "height": 0.15355409256049565,
+      "supervised": 0.9214959229741778,
+      "total": 0.9214959229741778
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 49,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.75559734782544,
+      "plane_offset_mae_m": 1.3475325119842527,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.21224551210388887,
+      "footprint_iou_all": 0.3337462447114063,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3337462447114063,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.2757197767496109,
+      "presence": 0.44644348536218914,
+      "boundary": 0.021393347531557083,
+      "height": 0.17201345520360128,
+      "supervised": 0.9155700717653547,
+      "total": 0.9155700717653547
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 50,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 29.432603191983105,
+      "plane_offset_mae_m": 0.9089863168510568,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.38653726438269365,
+      "footprint_iou_all": 0.387374761068767,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.387374761068767,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.26939561111586435,
+      "presence": 0.4474732662950243,
+      "boundary": 0.02551651107413428,
+      "height": 0.16537044516631536,
+      "supervised": 0.90775580065591,
+      "total": 0.90775580065591
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 51,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 18.43001343605852,
+      "plane_offset_mae_m": 1.0538471725748186,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.439287395498011,
+      "footprint_iou_all": 0.39738749883796926,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.39738749883796926,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.2814228960445949,
+      "presence": 0.4460907621043069,
+      "boundary": 0.01712340089891638,
+      "height": 0.1357837745121547,
+      "supervised": 0.880420846598489,
+      "total": 0.880420846598489
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 52,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.230427355807164,
+      "plane_offset_mae_m": 1.3278242849773982,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.19954354753508818,
+      "footprint_iou_all": 0.33154693695295134,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.33154693695295134,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.2563251959426062,
+      "presence": 0.4440746009349823,
+      "boundary": 0.01703825526471649,
+      "height": 0.07702260677303586,
+      "supervised": 0.794460620198931,
+      "total": 0.794460620198931
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 53,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.498567100625424,
+      "plane_offset_mae_m": 1.2969564029044727,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.20948198130145324,
+      "footprint_iou_all": 0.3431789778923074,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3431789778923074,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.2749417211328234,
+      "presence": 0.44345668809754507,
+      "boundary": 0.023861170879432132,
+      "height": 0.24985077125685556,
+      "supervised": 0.9921103886195591,
+      "total": 0.9921103886195591
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 54,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.609192789921767,
+      "plane_offset_mae_m": 1.0638898101614123,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.4017612741349672,
+      "footprint_iou_all": 0.39422845453821354,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.39422845453821354,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.23417548622403825,
+      "presence": 0.4439484477043152,
+      "boundary": 0.01806457926120077,
+      "height": 0.13844558330518858,
+      "supervised": 0.8346340996878487,
+      "total": 0.8346340996878487
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 55,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 12.726941616729171,
+      "plane_offset_mae_m": 1.2960045028638778,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.2223079067675804,
+      "footprint_iou_all": 0.36276500405791795,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36276500405791795,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.24867515478815352,
+      "presence": 0.4409874975681305,
+      "boundary": 0.015136218895869595,
+      "height": 0.10964355298451015,
+      "supervised": 0.8144424302237374,
+      "total": 0.8144424302237374
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 56,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.523264734847391,
+      "plane_offset_mae_m": 1.2733760400865837,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3060991124270891,
+      "footprint_iou_all": 0.37122433942431987,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.37122433942431987,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.24149946229798452,
+      "presence": 0.4370286209242685,
+      "boundary": 0.01956513524055481,
+      "height": 0.14473059347697667,
+      "supervised": 0.8428238034248352,
+      "total": 0.8428238034248352
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 57,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.584239142254763,
+      "plane_offset_mae_m": 1.1240756079371927,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.44002993712410676,
+      "footprint_iou_all": 0.3829436557037059,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3829436557037059,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.22256953375680105,
+      "presence": 0.43428495100566317,
+      "boundary": 0.015613273584416934,
+      "height": 0.09179524704813957,
+      "supervised": 0.764263025351933,
+      "total": 0.764263025351933
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 58,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 12.251888988599282,
+      "plane_offset_mae_m": 1.3364425219544547,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.26663758540734994,
+      "footprint_iou_all": 0.3467024570773795,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3467024570773795,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.20171269987310683,
+      "presence": 0.42986429163387846,
+      "boundary": 0.014328063598700933,
+      "height": 0.11304845873798643,
+      "supervised": 0.7589535542896816,
+      "total": 0.7589535542896816
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 59,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 18.956235070374248,
+      "plane_offset_mae_m": 1.1576579823907374,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.29391092555806386,
+      "footprint_iou_all": 0.3635920570629159,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3635920570629159,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.21668438400541032,
+      "presence": 0.428137800523213,
+      "boundary": 0.015788530664784566,
+      "height": 0.09393615488495145,
+      "supervised": 0.7545468551771981,
+      "total": 0.7545468551771981
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 60,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 18.404908860938164,
+      "plane_offset_mae_m": 1.1382821366008282,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3089600198923086,
+      "footprint_iou_all": 0.36737486355007687,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36737486355007687,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.21468680032661983,
+      "presence": 0.42387505940028597,
+      "boundary": 0.012382151292903083,
+      "height": 0.0715636286352362,
+      "supervised": 0.7225076045308795,
+      "total": 0.7225076045308795
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 61,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.02154105162621,
+      "plane_offset_mae_m": 1.2923621610555707,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.2746214301346277,
+      "footprint_iou_all": 0.35656384868177726,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.35656384868177726,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.1890924253634044,
+      "presence": 0.4217104358332498,
+      "boundary": 0.013732786822531904,
+      "height": 0.09299247179712568,
+      "supervised": 0.7175281388419015,
+      "total": 0.7175281388419015
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 62,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.969523967723259,
+      "plane_offset_mae_m": 1.2523372148142462,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.45719558308109987,
+      "footprint_iou_all": 0.3737029407159309,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3737029407159309,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.18024381356579916,
+      "presence": 0.41989943385124207,
+      "boundary": 0.013842143384473664,
+      "height": 0.10380991867610387,
+      "supervised": 0.7177953038896833,
+      "total": 0.7177953038896833
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 63,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 13.892543753622656,
+      "plane_offset_mae_m": 1.3529811194915236,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.30073654959187257,
+      "footprint_iou_all": 0.34066653430940846,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.34066653430940846,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.1985166903053011,
+      "presence": 0.41450477497918264,
+      "boundary": 0.014392775882567679,
+      "height": 0.17834742899451936,
+      "supervised": 0.805761626788548,
+      "total": 0.805761626788548
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 64,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.564317951976324,
+      "plane_offset_mae_m": 1.162335918562234,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.4048882921247219,
+      "footprint_iou_all": 0.36613659265838827,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36613659265838827,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.1761852843420846,
+      "presence": 0.414110575403486,
+      "boundary": 0.015464897001428264,
+      "height": 0.12586643866130284,
+      "supervised": 0.731627208845956,
+      "total": 0.731627208845956
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 65,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 20.313432027912278,
+      "plane_offset_mae_m": 1.1138594535158282,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3879268721698259,
+      "footprint_iou_all": 0.3833395249481147,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3833395249481147,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.14873724111488887,
+      "presence": 0.4095178416797093,
+      "boundary": 0.01196149390723024,
+      "height": 0.12269438058137894,
+      "supervised": 0.6929109522274562,
+      "total": 0.6929109522274562
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 66,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.983818251508005,
+      "plane_offset_mae_m": 1.186996830342837,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.23494653338775384,
+      "footprint_iou_all": 0.36683862152927116,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36683862152927116,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.1534584824528013,
+      "presence": 0.4075921986784254,
+      "boundary": 0.01109845018280404,
+      "height": 0.09757311003548759,
+      "supervised": 0.6697222420147487,
+      "total": 0.6697222420147487
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 67,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 20.78679332589594,
+      "plane_offset_mae_m": 1.1161983695791369,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3785495528040861,
+      "footprint_iou_all": 0.3834244172584257,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3834244172584257,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.15796468726226262,
+      "presence": 0.4080343076160976,
+      "boundary": 0.012254684365221433,
+      "height": 0.1202380582690239,
+      "supervised": 0.6984917436327253,
+      "total": 0.6984917436327253
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 68,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 20.942091177592992,
+      "plane_offset_mae_m": 1.1653076648529528,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.35660070860967386,
+      "footprint_iou_all": 0.3673658060097835,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3673658060097835,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.15993926567690714,
+      "presence": 0.4041194234575544,
+      "boundary": 0.010149755315589053,
+      "height": 0.09424989564078194,
+      "supervised": 0.6684583680970329,
+      "total": 0.6684583680970329
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 69,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 14.483836077634859,
+      "plane_offset_mae_m": 1.3648922898158342,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.19689322943076837,
+      "footprint_iou_all": 0.3370717981582329,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3370717981582329,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.14620003742831095,
+      "presence": 0.4033290275505611,
+      "boundary": 0.011403688163097416,
+      "height": 0.10809102441583361,
+      "supervised": 0.6690237266676766,
+      "total": 0.6690237266676766
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 70,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.552524381694486,
+      "plane_offset_mae_m": 1.1126279843018656,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.4692007967291807,
+      "footprint_iou_all": 0.38926182880749544,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.38926182880749544,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.15528156182595662,
+      "presence": 0.4018984181540353,
+      "boundary": 0.012720575689205102,
+      "height": 0.10321751183697156,
+      "supervised": 0.6731180633817401,
+      "total": 0.6731180633817401
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 71,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.500519417699252,
+      "plane_offset_mae_m": 1.1942064103649264,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3459018406479095,
+      "footprint_iou_all": 0.35901947595607586,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.35901947595607586,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.17963202723434993,
+      "presence": 0.3949491126196725,
+      "boundary": 0.008906405019973005,
+      "height": 0.15171122763838088,
+      "supervised": 0.7351987532206944,
+      "total": 0.7351987532206944
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 72,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.430828320831566,
+      "plane_offset_mae_m": 1.2343052118834017,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.3176425465403532,
+      "footprint_iou_all": 0.345466651252229,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.345466651252229,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.16309149137565068,
+      "presence": 0.39522296616009306,
+      "boundary": 0.011817766619580132,
+      "height": 0.11131458090884346,
+      "supervised": 0.6814468162400382,
+      "total": 0.6814468162400382
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 73,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 18.826976975764097,
+      "plane_offset_mae_m": 1.1531176728175287,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.4118334793506597,
+      "footprint_iou_all": 0.37619933486020257,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.37619933486020257,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.14012519057307923,
+      "presence": 0.39074606554848806,
+      "boundary": 0.011305280029773712,
+      "height": 0.060789935290813446,
+      "supervised": 0.602966478892735,
+      "total": 0.602966478892735
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 74,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.491746554953018,
+      "plane_offset_mae_m": 1.1951445802863596,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.28428120659873235,
+      "footprint_iou_all": 0.3607330041316423,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3607330041316423,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.1390694805553981,
+      "presence": 0.3834078993116106,
+      "boundary": 0.00926252654088395,
+      "height": 0.10609866944806916,
+      "supervised": 0.6378385169165475,
+      "total": 0.6378385169165475
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 75,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.906772445223545,
+      "plane_offset_mae_m": 1.175779999774313,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.35226194123015153,
+      "footprint_iou_all": 0.36143389499998096,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.36143389499998096,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.123186642570155,
+      "presence": 0.3813434839248657,
+      "boundary": 0.009730920594717776,
+      "height": 0.09068644791841507,
+      "supervised": 0.6049474818365914,
+      "total": 0.6049474818365914
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 76,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.57571425021629,
+      "plane_offset_mae_m": 1.2366738595948894,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.29200013289437043,
+      "footprint_iou_all": 0.3430854098661992,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3430854098661992,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.11536246751035963,
+      "presence": 0.3791230874402182,
+      "boundary": 0.00910468599093812,
+      "height": 0.09087381192616054,
+      "supervised": 0.5944640466145107,
+      "total": 0.5944640466145107
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 77,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.564468077026547,
+      "plane_offset_mae_m": 1.2312626295672138,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.30227705026254403,
+      "footprint_iou_all": 0.34534250579227377,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.34534250579227377,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.12103948316403798,
+      "presence": 0.3785281223910196,
+      "boundary": 0.01023140735924244,
+      "height": 0.09111580678394862,
+      "supervised": 0.6009148359298706,
+      "total": 0.6009148359298706
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 78,
+    "threshold": 0.7500000000000002,
+    "validation": {
+      "angle_mae_deg": 19.719015946937578,
+      "plane_offset_mae_m": 1.1691350319371898,
+      "wall_count_error": 2.5,
+      "height_error_m": 0.37638438428029763,
+      "footprint_iou_all": 0.3683341798862512,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.3683341798862512,
+      "presence_precision": 0.6666666666666666,
+      "presence_recall": 0.375,
+      "presence_f1": 0.47619047619047616
+    },
+    "train_losses": {
+      "plane": 0.11679987396512713,
+      "presence": 0.3768251964024135,
+      "boundary": 0.010341569116072995,
+      "height": 0.08056572398969106,
+      "supervised": 0.5845323715891156,
+      "total": 0.5845323715891156
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 79,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 19.83498295478213,
+      "plane_offset_mae_m": 1.2096984662996013,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.25321653234050023,
+      "footprint_iou_all": 0.35666486849000284,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.35666486849000284,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.115761827145304,
+      "presence": 0.37168238844190327,
+      "boundary": 0.008791361469775438,
+      "height": 0.0872353773031916,
+      "supervised": 0.5834709320749555,
+      "total": 0.5834709320749555
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  },
+  {
+    "epoch": 80,
+    "threshold": 0.5,
+    "validation": {
+      "angle_mae_deg": 21.26955785863363,
+      "plane_offset_mae_m": 1.1220571038292055,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.34619208360299814,
+      "footprint_iou_all": 0.38531104270166905,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.38531104270166905,
+      "presence_precision": 0.75,
+      "presence_recall": 0.5,
+      "presence_f1": 0.5833333333333333
+    },
+    "train_losses": {
+      "plane": 0.10111668280192784,
+      "presence": 0.36905437282153536,
+      "boundary": 0.01003629800730518,
+      "height": 0.08907168571438108,
+      "supervised": 0.5692790406090873,
+      "total": 0.5692790406090873
+    },
+    "physics": {
+      "lambda": 0.0,
+      "training_examples": 7,
+      "eligible": 0,
+      "attempted": 0,
+      "used": 0,
+      "coverage": 0.0,
+      "mean_loss_db": null,
+      "simulator_calls": 0,
+      "simulator_calls_per_step": 0.0,
+      "simulator_seconds": 0.0,
+      "step_retries": 0,
+      "failure_reasons": {}
+    }
+  }
+]

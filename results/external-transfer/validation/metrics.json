@@ -1,0 +1,180 @@
+{
+  "room_count": 2,
+  "measurement_count": 2,
+  "aggregate_room_macro": {
+    "angle_mae_deg": 25.0054396042095,
+    "plane_offset_mae_m": 1.4086262127683142,
+    "wall_count_error": 2.0,
+    "height_error_m": 0.7779870958088373,
+    "footprint_iou_all": 0.5032884576763993,
+    "validity_rate": 1.0,
+    "footprint_iou_valid": 0.5032884576763993,
+    "presence_precision": 1.0,
+    "presence_recall": 0.75,
+    "presence_f1": 0.8333333333333333
+  },
+  "per_room": {
+    "room02": {
+      "angle_mae_deg": 7.355190757468026,
+      "plane_offset_mae_m": 2.2453171681038655,
+      "wall_count_error": 0.0,
+      "height_error_m": 0.6583941578865051,
+      "footprint_iou_all": 0.31630713062206817,
+      "takes": 1,
+      "valid_takes": 1,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.31630713062206817,
+      "presence_precision": 1.0,
+      "presence_recall": 1.0,
+      "presence_f1": 1.0
+    },
+    "room08": {
+      "angle_mae_deg": 42.655688450950976,
+      "plane_offset_mae_m": 0.5719352574327631,
+      "wall_count_error": 4.0,
+      "height_error_m": 0.8975800337311695,
+      "footprint_iou_all": 0.6902697847307304,
+      "takes": 1,
+      "valid_takes": 1,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.6902697847307304,
+      "presence_precision": 1.0,
+      "presence_recall": 0.5,
+      "presence_f1": 0.6666666666666666
+    }
+  },
+  "split": "validation",
+  "room_ids": [
+    "room02",
+    "room08"
+  ],
+  "threshold": 0.5,
+  "epoch": 5,
+  "measurements": [
+    {
+      "measurement_id": "room02-take1",
+      "room_id": "room02",
+      "origin": "measured",
+      "device_config_id": "laptop-1",
+      "calibration": {
+        "mode": "covered",
+        "id": "laptop-1-cloth",
+        "version": "covered-excerpt-v1",
+        "method": "Tapered matched sweep excerpt; subtract covered dB",
+        "settings": "Corresponding uploaded mono sweep and covered take; speaker routing, gain and lid not supplied",
+        "propagation": "Treat covered response as empirical speaker-mic reference"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 7.355190757468026,
+      "plane_offset_mae_m": 2.2453171681038655,
+      "wall_count_error": 0,
+      "height_error_m": 0.6583941578865051,
+      "presence_tp": 4,
+      "presence_fp": 0,
+      "presence_fn": 0,
+      "valid": true,
+      "invalid_reason": null,
+      "footprint_iou": 0.31630713062206817,
+      "footprint_iou_all": 0.31630713062206817
+    },
+    {
+      "measurement_id": "room08-take1",
+      "room_id": "room08",
+      "origin": "measured",
+      "device_config_id": "laptop-2",
+      "calibration": {
+        "mode": "covered",
+        "id": "laptop-2-cloth",
+        "version": "covered-excerpt-v1",
+        "method": "Tapered matched sweep excerpt; subtract covered dB",
+        "settings": "Corresponding uploaded mono sweep and covered take; speaker routing, gain and lid not supplied",
+        "propagation": "Treat covered response as empirical speaker-mic reference"
+      },
+      "pillar_present": true,
+      "angle_mae_deg": 42.655688450950976,
+      "plane_offset_mae_m": 0.5719352574327631,
+      "wall_count_error": 4,
+      "height_error_m": 0.8975800337311695,
+      "presence_tp": 4,
+      "presence_fp": 0,
+      "presence_fn": 4,
+      "valid": true,
+      "invalid_reason": null,
+      "footprint_iou": 0.6902697847307304,
+      "footprint_iou_all": 0.6902697847307304
+    }
+  ],
+  "physics_examples_seen": 0,
+  "valid_only": {
+    "room_count": 2,
+    "measurement_count": 2,
+    "aggregate_room_macro": {
+      "angle_mae_deg": 25.0054396042095,
+      "plane_offset_mae_m": 1.4086262127683142,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.7779870958088373,
+      "footprint_iou_all": 0.5032884576763993,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.5032884576763993,
+      "presence_precision": 1.0,
+      "presence_recall": 0.75,
+      "presence_f1": 0.8333333333333333
+    },
+    "per_room": {
+      "room02": {
+        "angle_mae_deg": 7.355190757468026,
+        "plane_offset_mae_m": 2.2453171681038655,
+        "wall_count_error": 0.0,
+        "height_error_m": 0.6583941578865051,
+        "footprint_iou_all": 0.31630713062206817,
+        "takes": 1,
+        "valid_takes": 1,
+        "validity_rate": 1.0,
+        "footprint_iou_valid": 0.31630713062206817,
+        "presence_precision": 1.0,
+        "presence_recall": 1.0,
+        "presence_f1": 1.0
+      },
+      "room08": {
+        "angle_mae_deg": 42.655688450950976,
+        "plane_offset_mae_m": 0.5719352574327631,
+        "wall_count_error": 4.0,
+        "height_error_m": 0.8975800337311695,
+        "footprint_iou_all": 0.6902697847307304,
+        "takes": 1,
+        "valid_takes": 1,
+        "validity_rate": 1.0,
+        "footprint_iou_valid": 0.6902697847307304,
+        "presence_precision": 1.0,
+        "presence_recall": 0.5,
+        "presence_f1": 0.6666666666666666
+      }
+    }
+  },
+  "artifacts": {
+    "best-valid": {
+      "measurement_id": "room08-take1",
+      "geometry_svg": "best-valid-geometry.svg",
+      "spectrum_svg": "best-valid-spectrum.svg",
+      "spectrum_limitations": [
+        "No approved pose for simulation"
+      ]
+    },
+    "lowest-iou-valid": {
+      "measurement_id": "room02-take1",
+      "geometry_svg": "lowest-iou-valid-geometry.svg",
+      "spectrum_svg": "lowest-iou-valid-spectrum.svg",
+      "spectrum_limitations": [
+        "No approved pose for simulation"
+      ]
+    }
+  },
+  "device_config_ids": [
+    "laptop-1",
+    "laptop-2"
+  ],
+  "calibration_signature": [
+    "covered",
+    "covered-excerpt-v1"
+  ]
+}
