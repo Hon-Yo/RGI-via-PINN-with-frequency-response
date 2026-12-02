@@ -22,7 +22,7 @@ class ModelConfig:
     conv_channels: tuple[int, int, int, int] = (16, 32, 48, 64)
     hidden_features: int = 128
     min_height_m: float = 0.001
-
+    dropout: float = 0.0
     def __post_init__(self) -> None:
         if self.max_walls < 3 or self.hidden_features < 1:
             raise ValueError("the CNN requires at least three wall slots and one hidden feature")
@@ -30,6 +30,8 @@ class ModelConfig:
             raise ValueError("conv_channels must give four positive channel counts")
         if not 0 < self.min_height_m < float("inf"):
             raise ValueError("min_height_m must be finite and positive")
+        if not 0 <= self.dropout < 1:
+            raise ValueError("dropout must be in [0, 1)")
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,9 +87,13 @@ class RoomCNN(nn.Module):
             blocks.extend((nn.Conv1d(channels, width, kernel, stride=2, padding=kernel // 2), nn.SiLU()))
             channels = width
             positions = (positions + 1) // 2
-        self.encoder = nn.Sequential(
-            *blocks, nn.Flatten(), nn.Linear(channels * positions, config.hidden_features), nn.SiLU()
-        )
+        tail = [nn.Flatten()]
+        if config.dropout > 0:
+            tail.append(nn.Dropout(config.dropout))
+        tail.extend((nn.Linear(channels * positions, config.hidden_features), nn.SiLU()))
+        if config.dropout > 0:
+            tail.append(nn.Dropout(config.dropout))
+        self.encoder = nn.Sequential(*blocks, *tail)
         slots = config.max_walls
         self.plane_head = nn.Linear(config.hidden_features, 2 * slots)
         self.presence_head = nn.Linear(config.hidden_features, slots)

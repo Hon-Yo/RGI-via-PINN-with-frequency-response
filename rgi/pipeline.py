@@ -131,7 +131,7 @@ def train(index, config, split, output, *, init=None):
             raise ValueError("pretraining saw current held-out rooms")
         learned_rooms.update(prior["learned_rooms"])
         model.load_state_dict(prior_model.state_dict())
-    optimizer = torch.optim.AdamW(model.parameters(), lr=settings.learning_rate)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=settings.learning_rate, weight_decay=settings.weight_decay)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     checkpoint_path = output / "best.pt"
@@ -220,15 +220,29 @@ def evaluate(index, checkpoint_path, output, *, split="test"):
     for name, i in representative.items():
         _, result, shell = scored[i]
         geometry, spectrum = f"{name}-geometry.svg", f"{name}-spectrum.svg"
-        plot_geometry(output / geometry, result, shell, examples[i].shell)
+        plot_geometry(output / geometry, result, shell, examples[i].shell,
+                      title=f"{rows[i]['room_id']} ({rows[i]['measurement_id']})")
         failures = plot_spectrum(output / spectrum, examples[i], shell, config.audio, config.simulator)
         artifacts[name] = {"measurement_id": rows[i]["measurement_id"], "geometry_svg": geometry,
                            "spectrum_svg": spectrum, "spectrum_limitations": failures}
+    room_artifacts = {}
+    for room_id in sorted({row["room_id"] for row in rows}):
+        room_indices = [i for i, row in enumerate(rows) if row["room_id"] == room_id]
+        i = max(room_indices, key=lambda idx: (rows[idx]["valid"], rows[idx]["footprint_iou_all"]))
+        _, result, shell = scored[i]
+        safe = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in room_id)
+        geometry, spectrum = f"room-{safe}-geometry.svg", f"room-{safe}-spectrum.svg"
+        plot_geometry(output / geometry, result, shell, examples[i].shell,
+                      title=f"{rows[i]['room_id']} ({rows[i]['measurement_id']})")
+        failures = plot_spectrum(output / spectrum, examples[i], shell, config.audio, config.simulator)
+        room_artifacts[room_id] = {"measurement_id": rows[i]["measurement_id"], "geometry_svg": geometry,
+                                   "spectrum_svg": spectrum, "spectrum_limitations": failures}
     report = {**summarize(rows), "split": split, "room_ids": selected_rooms, "threshold": checkpoint["threshold"],
               "checkpoint": str(checkpoint_path), "epoch": checkpoint["epoch"], "measurements": rows,
               "physics_examples_seen": checkpoint["physics_examples_seen"],
               "valid_only": summarize([rows[i] for i in valid]) if valid else None,
-              "artifacts": artifacts, "device_config_ids": sorted({row["device_config_id"] for row in rows}),
+              "artifacts": artifacts, "room_artifacts": room_artifacts,
+              "device_config_ids": sorted({row["device_config_id"] for row in rows}),
               "calibration_signature": checkpoint["signature"]}
     write_json(output / "metrics.json", report)
     write_json(output / "predictions.json", [{"measurement_id": row["measurement_id"], **entry[1]}

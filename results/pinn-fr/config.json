@@ -1,0 +1,74 @@
+{
+  "audio": {
+    "sample_rate": 48000,
+    "f_min": 300,
+    "f_max": 4200,
+    "frequency_step_hz": 10,
+    "rir_seconds": 0.25,
+    "pre_arrival_seconds": 0.02,
+    "taper_seconds": 0.04,
+    "magnitude_floor": 1e-08,
+    "regularization": 1e-08,
+    "excitation_floor_db": -50.0,
+    "reference_floor_db": -40.0,
+    "envelope_smoothing_hz": null,
+    "remove_scalar_level": true,
+    "clipping_peak": 0.999,
+    "min_signal_rms": 1e-07
+  },
+  "model": {
+    "max_walls": 12,
+    "conv_channels": [
+      16,
+      32,
+      48,
+      64
+    ],
+    "hidden_features": 128,
+    "min_height_m": 0.001,
+    "dropout": 0.2
+  },
+  "loss": {
+    "plane_weight": 1.0,
+    "presence_weight": 1.0,
+    "boundary_weight": 1.0,
+    "height_weight": 1.0,
+    "angle_scale_rad": 1.0,
+    "offset_scale_m": 1.0,
+    "validity_weight": 0.1,
+    "min_adjacent_sine": 0.1,
+    "min_edge_length_m": 0.05
+  },
+  "simulator": {
+    "absorption": 0.25,
+    "max_order": 3,
+    "sound_speed": 343.0,
+    "angle_step": 0.001,
+    "distance_step": 0.002,
+    "step_retries": 3
+  },
+  "training": {
+    "seed": 17,
+    "epochs": 80,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "physics_weight": 0.005,
+    "physics_warmup_epochs": 5,
+    "physics_ramp_epochs": 5,
+    "physics_batch_size": 1,
+    "physics_every_steps": 4,
+    "cpu_threads": 2,
+    "threshold_min": 0.2,
+    "threshold_max": 0.8,
+    "threshold_count": 13,
+    "weight_decay": 0.03
+  },
+  "synthetic": {
+    "rooms": 12,
+    "poses": 4,
+    "seed": 101,
+    "absorption_jitter": 0.0,
+    "gain_jitter_db": 0.0,
+    "coloration_jitter": 0.0
+  }
+}

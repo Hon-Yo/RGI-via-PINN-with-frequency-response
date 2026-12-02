@@ -1,0 +1,38 @@
+{
+  "train": [
+    "acousticrooms:MeetingRoom_idx_2",
+    "acousticrooms:MeetingRoom_idx_3",
+    "acousticrooms:MeetingRoom_idx_4",
+    "acousticrooms:MeetingRoom_idx_5",
+    "acousticrooms:MeetingRoom_idx_6",
+    "acousticrooms:MeetingRoom_idx_7",
+    "acousticrooms:MeetingRoom_idx_8",
+    "acousticrooms:MeetingRoom_idx_9",
+    "raves:H1539b",
+    "raves:H2505",
+    "raves:ML2-102",
+    "rochester:Room001",
+    "rochester:Room004",
+    "rochester:Room005",
+    "rochester:Room007",
+    "room01",
+    "room03",
+    "room04",
+    "room06",
+    "room07",
+    "room11",
+    "room12"
+  ],
+  "validation": [
+    "acousticrooms:MeetingRoom_idx_0",
+    "rochester:Room002",
+    "room02",
+    "room08"
+  ],
+  "test": [
+    "acousticrooms:MeetingRoom_idx_1",
+    "rochester:Room003",
+    "room05",
+    "room09"
+  ]
+}

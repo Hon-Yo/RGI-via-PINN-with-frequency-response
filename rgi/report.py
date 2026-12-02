@@ -65,6 +65,18 @@ def score(example, prediction, threshold, loss):
             "invalid_reason": result["invalid_reason"], "footprint_iou": iou, "footprint_iou_all": iou or 0.0}, result, shell
 
 
+def wall_plane_error(metrics, loss=None):
+    offset_scale = loss.offset_scale_m if loss is not None else 1.0
+    angle_scale = loss.angle_scale_rad if loss is not None else 1.0
+    return float(
+        metrics["plane_offset_mae_m"] / offset_scale
+        + np.deg2rad(metrics["angle_mae_deg"]) / angle_scale
+        + metrics["height_error_m"] / offset_scale
+        + (1.0 - metrics["presence_f1"])
+        + 0.25 * metrics["wall_count_error"]
+    )
+
+
 def _group_metrics(rows):
     result = {key: float(np.mean([row[key] for row in rows])) for key in
               ("angle_mae_deg", "plane_offset_mae_m", "wall_count_error", "height_error_m", "footprint_iou_all")}
@@ -74,6 +86,7 @@ def _group_metrics(rows):
                   footprint_iou_valid=float(np.mean(valid)) if valid else None,
                   presence_precision=tp / (tp + fp) if tp + fp else 0.0, presence_recall=tp / (tp + fn),
                   presence_f1=2 * tp / (2 * tp + fp + fn))
+    result["wall_plane_error"] = wall_plane_error(result)
     return result
 
 
@@ -94,16 +107,16 @@ def tune_threshold(examples, predicted, config):
     def rank(threshold):
         rows = [score(ex, pred, threshold, config.loss)[0] for ex, pred in zip(examples, predicted, strict=True)]
         metrics = summarize(rows)["aggregate_room_macro"]
-        key = (metrics["footprint_iou_all"], metrics["validity_rate"], metrics["presence_f1"],
-               -metrics["wall_count_error"], -metrics["angle_mae_deg"], -metrics["plane_offset_mae_m"],
-               -metrics["height_error_m"], -abs(threshold - 0.5))
+        err = wall_plane_error(metrics, config.loss)
+        metrics["wall_plane_error"] = err
+        key = (-err, metrics["presence_f1"], -metrics["wall_count_error"],
+               metrics["validity_rate"], metrics["footprint_iou_all"], -abs(threshold - 0.5))
         return key, float(threshold), metrics
 
     return max((rank(t) for t in np.linspace(settings.threshold_min, settings.threshold_max, settings.threshold_count)),
                key=lambda result: result[0])
 
-
-def plot_geometry(path, result, shell, reference=None):
+def plot_geometry(path, result, shell, reference=None, title=None):
     fig = plt.figure(figsize=(10, 4.5), layout="constrained")
     top = fig.add_subplot(121)
     view = fig.add_subplot(122, projection="3d")
@@ -121,18 +134,27 @@ def plot_geometry(path, result, shell, reference=None):
             view.plot(*xy.T, zs=z, linestyle=style, color=color, label=label if z == room.floor else None)
         for x, y in room.footprint:
             view.plot([x, x], [y, y], [room.floor, room.ceiling], linestyle=style, color=color)
+    candidates = result.get("candidates", [])
+    anchor_pts = [np.max(np.abs(room.footprint)) for room in (reference, shell) if room is not None]
+    selected_offsets = [abs(p[3]) for p in result.get("selected_planes", [])]
+    radius = max([1.0, *anchor_pts, *(selected_offsets if not anchor_pts else [])]) * 1.25
+    labeled_trace = False
+    for cand in candidates:
+        prob = float(np.clip(cand["presence_probability"], 0.0, 1.0))
+        if prob <= 1e-3:
+            continue
+        nx, ny, _, d = cand["plane"]
+        normal = np.array([nx, ny], dtype=float)
+        norm = np.linalg.norm(normal)
+        if norm <= 1e-9:
+            continue
+        normal /= norm
+        segment = -(d / norm) * normal + np.array([-radius, radius])[:, None] * [-normal[1], normal[0]]
+        top.plot(*segment.T, ":", color="tab:red", alpha=prob,
+                 label="Candidate plane traces (α=P)" if not labeled_trace else None)
+        labeled_trace = True
+    top.set(xlim=(-radius, radius), ylim=(-radius, radius))
     if shell is None:
-        candidates = result["selected_planes"]
-        if not candidates:
-            candidates = [candidate["plane"] for candidate in sorted(result["candidates"],
-                         key=lambda candidate: -candidate["presence_probability"])[:3]]
-        radius = max([1.0, *(abs(p[3]) for p in candidates),
-                      *(np.max(np.abs(reference.footprint), axis=0) if reference is not None else [])]) * 1.25
-        for i, (nx, ny, _, d) in enumerate(candidates):
-            normal = np.array([nx, ny])
-            segment = -d * normal + np.array([-radius, radius])[:, None] * [-ny, nx]
-            top.plot(*segment.T, ":", color="tab:red", label="Candidate plane traces" if i == 0 else None)
-        top.set(xlim=(-radius, radius), ylim=(-radius, radius))
         view.text2D(0.0, 0.02, "No finite predicted shell", transform=view.transAxes)
     top.set(xlabel="x (m)", ylabel="y (m)", aspect="equal", title="Top-down")
     view.set(xlabel="x (m)", ylabel="y (m)", zlabel="z (m)", title="3D shell")
@@ -142,7 +164,8 @@ def plot_geometry(path, result, shell, reference=None):
         view.set_box_aspect((*np.ptp(points, axis=0), np.ptp(z)))
     if top.get_legend_handles_labels()[0]:
         top.legend(loc="best")
-    fig.suptitle("Valid decode" if shell is not None else f"Invalid decode: {result['invalid_reason']}", wrap=True)
+    status = "Valid decode" if shell is not None else f"Invalid decode: {result['invalid_reason']}"
+    fig.suptitle(f"{title} — {status}" if title else status, wrap=True)
     _save_figure(fig, path)
 
 
@@ -183,8 +206,10 @@ def plot_spectrum(path, example, shell, audio, simulator):
                 failures.append(f"{label}: {exc}")
             else:
                 axes.plot(grid, np.where(mask, magnitude, np.nan), label=f"ISM: {label}", alpha=0.8)
-    axes.set(xlabel="Frequency (Hz)", ylabel="Feature (dB)", title="\n".join(dict.fromkeys(failures))
-             or "Observed and simulated transfer magnitudes")
+    base_title = "\n".join(dict.fromkeys(failures)) or "Observed and simulated transfer magnitudes"
+    mid = example.record.get("measurement_id", "")
+    label = f"{example.room_id} ({mid})" if mid else example.room_id
+    axes.set(xlabel="Frequency (Hz)", ylabel="Feature (dB)", title=f"{label} — {base_title}")
     axes.legend()
     _save_figure(fig, path)
     return failures

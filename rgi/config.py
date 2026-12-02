@@ -15,6 +15,7 @@ class TrainingConfig:
     epochs: int = 30
     batch_size: int = 16
     learning_rate: float = 0.001
+    weight_decay: float = 0.01
     physics_weight: float = 0.0
     physics_warmup_epochs: int = 5
     physics_ramp_epochs: int = 5
@@ -26,7 +27,8 @@ class TrainingConfig:
     threshold_count: int = 13
 
     def __post_init__(self):
-        if not (self.epochs >= 1 and self.batch_size >= 1 and self.learning_rate > 0 and self.cpu_threads >= 1):
+        if not (self.epochs >= 1 and self.batch_size >= 1 and self.learning_rate > 0
+                and self.weight_decay >= 0 and self.cpu_threads >= 1):
             raise ValueError("invalid training settings")
         if not (self.physics_weight >= 0 and self.physics_warmup_epochs >= 0 and self.physics_ramp_epochs >= 1
                 and self.physics_batch_size >= 1 and self.physics_every_steps >= 1):
