@@ -23,6 +23,9 @@ class ModelConfig:
     hidden_features: int = 128
     min_height_m: float = 0.001
     dropout: float = 0.0
+    input_mode: str = "fr"
+    rir_bins: int = 512
+
     def __post_init__(self) -> None:
         if self.max_walls < 3 or self.hidden_features < 1:
             raise ValueError("the CNN requires at least three wall slots and one hidden feature")
@@ -32,6 +35,10 @@ class ModelConfig:
             raise ValueError("min_height_m must be finite and positive")
         if not 0 <= self.dropout < 1:
             raise ValueError("dropout must be in [0, 1)")
+        if self.input_mode not in ("fr", "fr+rir"):
+            raise ValueError("input_mode must be 'fr' or 'fr+rir'")
+        if self.rir_bins < 16:
+            raise ValueError("rir_bins must be at least 16")
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,20 +87,35 @@ class RoomCNN(nn.Module):
             raise ValueError("n_bins must be positive")
         self.n_bins = n_bins
         self.config = config
-        blocks = []
-        channels = 1
-        positions = n_bins
-        for width, kernel in zip(config.conv_channels, _KERNEL_SIZES, strict=True):
-            blocks.extend((nn.Conv1d(channels, width, kernel, stride=2, padding=kernel // 2), nn.SiLU()))
-            channels = width
-            positions = (positions + 1) // 2
-        tail = [nn.Flatten()]
-        if config.dropout > 0:
-            tail.append(nn.Dropout(config.dropout))
-        tail.extend((nn.Linear(channels * positions, config.hidden_features), nn.SiLU()))
-        if config.dropout > 0:
-            tail.append(nn.Dropout(config.dropout))
-        self.encoder = nn.Sequential(*blocks, *tail)
+        def _conv_blocks(length: int) -> tuple[list[nn.Module], int]:
+            layers: list[nn.Module] = []
+            ch, pos = 1, length
+            for width, kernel in zip(config.conv_channels, _KERNEL_SIZES, strict=True):
+                layers.extend((nn.Conv1d(ch, width, kernel, stride=2, padding=kernel // 2), nn.SiLU()))
+                ch = width
+                pos = (pos + 1) // 2
+            return layers, ch * pos
+
+        fr_blocks, fr_dim = _conv_blocks(n_bins)
+        if config.input_mode == "fr":
+            tail: list[nn.Module] = [nn.Flatten()]
+            if config.dropout > 0:
+                tail.append(nn.Dropout(config.dropout))
+            tail.extend((nn.Linear(fr_dim, config.hidden_features), nn.SiLU()))
+            if config.dropout > 0:
+                tail.append(nn.Dropout(config.dropout))
+            self.encoder = nn.Sequential(*fr_blocks, *tail)
+        else:
+            rir_blocks, rir_dim = _conv_blocks(config.rir_bins)
+            self.fr_branch = nn.Sequential(*fr_blocks, nn.Flatten())
+            self.rir_branch = nn.Sequential(*rir_blocks, nn.Flatten())
+            fuse: list[nn.Module] = []
+            if config.dropout > 0:
+                fuse.append(nn.Dropout(config.dropout))
+            fuse.extend((nn.Linear(fr_dim + rir_dim, config.hidden_features), nn.SiLU()))
+            if config.dropout > 0:
+                fuse.append(nn.Dropout(config.dropout))
+            self.fusion = nn.Sequential(*fuse)
         slots = config.max_walls
         self.plane_head = nn.Linear(config.hidden_features, 2 * slots)
         self.presence_head = nn.Linear(config.hidden_features, slots)
@@ -103,12 +125,29 @@ class RoomCNN(nn.Module):
         with torch.no_grad():
             self.plane_head.bias[:slots].copy_(torch.arange(slots) * (tau / slots) - pi)
 
-    def forward(self, response: Tensor) -> Prediction:
-        if response.ndim == 2:
-            response = response.unsqueeze(1)
-        if response.ndim != 3 or response.shape[1:] != (1, self.n_bins):
-            raise ValueError(f"expected response shape [batch, {self.n_bins}] or [batch, 1, {self.n_bins}]")
-        features = self.encoder(response)
+    def forward(self, response: Tensor | tuple[Tensor, Tensor], rir: Tensor | None = None) -> Prediction:
+        if self.config.input_mode == "fr":
+            if isinstance(response, tuple):
+                response = response[0]
+            if response.ndim == 2:
+                response = response.unsqueeze(1)
+            if response.ndim != 3 or response.shape[1:] != (1, self.n_bins):
+                raise ValueError(f"expected response shape [batch, {self.n_bins}] or [batch, 1, {self.n_bins}]")
+            features = self.encoder(response)
+        else:
+            if isinstance(response, tuple):
+                response, rir = response
+            if rir is None:
+                raise ValueError("input_mode='fr+rir' requires both FR and RIR tensors")
+            if response.ndim == 2:
+                response = response.unsqueeze(1)
+            if rir.ndim == 2:
+                rir = rir.unsqueeze(1)
+            if response.ndim != 3 or response.shape[1:] != (1, self.n_bins):
+                raise ValueError(f"expected response shape [batch, {self.n_bins}] or [batch, 1, {self.n_bins}]")
+            if rir.ndim != 3 or rir.shape[1:] != (1, self.config.rir_bins):
+                raise ValueError(f"expected rir shape [batch, {self.config.rir_bins}] or [batch, 1, {self.config.rir_bins}]")
+            features = self.fusion(torch.cat((self.fr_branch(response), self.rir_branch(rir)), dim=1))
         slots = self.config.max_walls
         angles, offsets = self.plane_head(features).split(slots, dim=1)
         floor, raw_height = self.height_head(features).unbind(dim=1)

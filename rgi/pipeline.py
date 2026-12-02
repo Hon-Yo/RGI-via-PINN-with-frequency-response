@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.signal import resample
 import torch
 
 from .audio import process_wavs
@@ -15,14 +16,29 @@ from .physics import PHYSICS_CALIBRATIONS, AcousticObjective, comparable_alignme
 from .report import decode_prediction, plot_geometry, plot_spectrum, predictions, score, summarize, tune_threshold
 
 
+def _rir_vector(feature, rir_bins):
+    if feature.impulse_response is None:
+        raise ValueError("input_mode='fr+rir' requires impulse_response in every feature")
+    rir = np.asarray(feature.impulse_response, dtype=np.float64)
+    early = rir[: max(1, len(rir) // 2)]
+    peak = float(np.max(np.abs(early)))
+    if peak > 1e-8:
+        early = early / peak
+    return np.asarray(resample(early, rir_bins), dtype=np.float64)
+
+
 @dataclass
 class FeatureStats:
     mean: np.ndarray
     scale: np.ndarray
     count: np.ndarray
+    input_mode: str = "fr"
+    rir_bins: int = 512
+    rir_mean: np.ndarray | None = None
+    rir_scale: np.ndarray | None = None
 
     @classmethod
-    def fit(cls, features):
+    def fit(cls, features, *, input_mode="fr", rir_bins=512):
         magnitude = np.stack([feature.magnitude_db for feature in features], dtype=np.float64)
         valid = np.stack([feature.valid_mask for feature in features])
         count = valid.sum(axis=0)
@@ -30,22 +46,44 @@ class FeatureStats:
         mean = np.where(valid, magnitude, 0).sum(axis=0) / divisor
         scale = np.sqrt(np.where(valid, (magnitude - mean) ** 2, 0).sum(axis=0) / divisor)
         scale[scale < 1e-5] = 1.0
-        return cls(mean, scale, count)
+        rir_mean = rir_scale = None
+        if input_mode == "fr+rir":
+            rirs = np.stack([_rir_vector(feature, rir_bins) for feature in features], dtype=np.float64)
+            rir_mean = rirs.mean(axis=0)
+            rir_scale = rirs.std(axis=0)
+            rir_scale[rir_scale < 1e-5] = 1.0
+        return cls(mean, scale, count, input_mode=input_mode, rir_bins=rir_bins,
+                   rir_mean=rir_mean, rir_scale=rir_scale)
 
     def transform(self, features):
         values = np.stack([feature.magnitude_db for feature in features])
         valid = np.stack([feature.valid_mask for feature in features]) & (self.count > 0)
         if not np.all(valid.any(axis=1)):
             raise ValueError("example has no valid bins observed during training")
-        return torch.from_numpy(np.where(valid, (values - self.mean) / self.scale, 0.0).astype(np.float32))
+        fr = torch.from_numpy(np.where(valid, (values - self.mean) / self.scale, 0.0).astype(np.float32))
+        if self.input_mode == "fr+rir":
+            rirs = np.stack([_rir_vector(feature, self.rir_bins) for feature in features], dtype=np.float64)
+            rir_t = torch.from_numpy(((rirs - self.rir_mean) / self.rir_scale).astype(np.float32))
+            return fr, rir_t
+        return fr
 
     def to_dict(self):
-        return {name: getattr(self, name).tolist() for name in ("mean", "scale", "count")}
+        out = {name: getattr(self, name).tolist() for name in ("mean", "scale", "count")}
+        if self.input_mode != "fr":
+            out.update(input_mode=self.input_mode, rir_bins=self.rir_bins,
+                       rir_mean=self.rir_mean.tolist(), rir_scale=self.rir_scale.tolist())
+        return out
 
     @classmethod
     def from_dict(cls, obj):
-        return cls(*(np.asarray(obj[name]) for name in ("mean", "scale", "count")))
-
+        mode = obj.get("input_mode", "fr")
+        return cls(
+            *(np.asarray(obj[name]) for name in ("mean", "scale", "count")),
+            input_mode=mode,
+            rir_bins=int(obj.get("rir_bins", 512)),
+            rir_mean=np.asarray(obj["rir_mean"]) if "rir_mean" in obj else None,
+            rir_scale=np.asarray(obj["rir_scale"]) if "rir_scale" in obj else None,
+        )
 
 def _load_checkpoint(path):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
@@ -118,7 +156,8 @@ def train(index, config, split, output, *, init=None):
     torch.manual_seed(seed)
     torch.set_num_threads(settings.cpu_threads)
     rng = np.random.default_rng(seed)
-    stats = FeatureStats.fit([example.feature for example in training])
+    stats = FeatureStats.fit([example.feature for example in training],
+                             input_mode=config.model.input_mode, rir_bins=config.model.rir_bins)
     train_input = stats.transform([example.feature for example in training])
     model = RoomCNN(len(config.audio.frequency_hz), config.model)
     learned_rooms = set(train_rooms) | val_rooms
@@ -152,7 +191,8 @@ def train(index, config, split, output, *, init=None):
         for start in range(0, len(training), settings.batch_size):
             rows = shuffled[start:start + settings.batch_size]
             batch = [training[i] for i in rows]
-            prediction = model(train_input[rows])
+            batch_input = (train_input[0][rows], train_input[1][rows]) if isinstance(train_input, tuple) else train_input[rows]
+            prediction = model(batch_input)
             supervised, parts, matches = supervised_loss(prediction, [ex.shell for ex in batch], config.loss)
             total = supervised
             if weight and global_step % settings.physics_every_steps == 0:
