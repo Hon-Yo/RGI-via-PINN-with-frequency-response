@@ -1,0 +1,718 @@
+{
+  "room_count": 4,
+  "measurement_count": 22,
+  "aggregate_room_macro": {
+    "angle_mae_deg": 7.208695477171135,
+    "plane_offset_mae_m": 0.5134749297469039,
+    "wall_count_error": 1.8229166666666665,
+    "height_error_m": 0.21968700083230736,
+    "footprint_iou_all": 0.008451272586570737,
+    "validity_rate": 0.08333333333333333,
+    "footprint_iou_valid": 0.14553711927415036,
+    "presence_precision": 0.5789203612479474,
+    "presence_recall": 0.5104166666666666,
+    "presence_f1": 0.5255674653215636,
+    "wall_plane_error": 1.7891391027745742
+  },
+  "per_room": {
+    "acousticrooms:MeetingRoom_idx_0": {
+      "angle_mae_deg": 3.5743572826535366,
+      "plane_offset_mae_m": 0.21221917745471006,
+      "wall_count_error": 0.625,
+      "height_error_m": 0.18091537195155905,
+      "footprint_iou_all": 0.014323355700886834,
+      "takes": 8,
+      "valid_takes": 2,
+      "validity_rate": 0.25,
+      "footprint_iou_valid": 0.057293422803547336,
+      "presence_precision": 0.8275862068965517,
+      "presence_recall": 0.75,
+      "presence_f1": 0.7868852459016393,
+      "wall_plane_error": 0.8248836067295715
+    },
+    "rochester:Room002": {
+      "angle_mae_deg": 5.212792552080889,
+      "plane_offset_mae_m": 0.203917117913564,
+      "wall_count_error": 0.6666666666666666,
+      "height_error_m": 0.35692891391615084,
+      "footprint_iou_all": 0.019481734645396116,
+      "takes": 12,
+      "valid_takes": 1,
+      "validity_rate": 0.08333333333333333,
+      "footprint_iou_valid": 0.23378081574475337,
+      "presence_precision": 0.5714285714285714,
+      "presence_recall": 0.6666666666666666,
+      "presence_f1": 0.6153846153846154,
+      "wall_plane_error": 1.2031084763690156
+    },
+    "room02": {
+      "angle_mae_deg": 3.868028287268519,
+      "plane_offset_mae_m": 0.5737307978965167,
+      "wall_count_error": 2.0,
+      "height_error_m": 0.33009833097457886,
+      "footprint_iou_all": 0.0,
+      "takes": 1,
+      "valid_takes": 0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.16666666666666666,
+      "presence_recall": 0.25,
+      "presence_f1": 0.2,
+      "wall_plane_error": 2.2713389580442085
+    },
+    "room08": {
+      "angle_mae_deg": 16.179603786681596,
+      "plane_offset_mae_m": 1.0640326257228245,
+      "wall_count_error": 4.0,
+      "height_error_m": 0.010805386486940627,
+      "footprint_iou_all": 0.0,
+      "takes": 1,
+      "valid_takes": 0,
+      "validity_rate": 0.0,
+      "footprint_iou_valid": null,
+      "presence_precision": 0.75,
+      "presence_recall": 0.375,
+      "presence_f1": 0.5,
+      "wall_plane_error": 2.8572253699555015
+    }
+  },
+  "split": "validation",
+  "room_ids": [
+    "acousticrooms:MeetingRoom_idx_0",
+    "rochester:Room002",
+    "room02",
+    "room08"
+  ],
+  "threshold": 0.55,
+  "epoch": 6,
+  "measurements": [
+    {
+      "measurement_id": "room02-take1",
+      "room_id": "room02",
+      "origin": "measured",
+      "device_config_id": "laptop-1",
+      "calibration": {
+        "mode": "covered",
+        "id": "laptop-1-cloth",
+        "version": "covered-excerpt-v1",
+        "method": "Tapered matched sweep excerpt; subtract covered dB",
+        "settings": "Corresponding uploaded mono sweep and covered take; speaker routing, gain and lid not supplied",
+        "propagation": "Treat covered response as empirical speaker-mic reference"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.868028287268519,
+      "plane_offset_mae_m": 0.5737307978965167,
+      "wall_count_error": 2,
+      "height_error_m": 0.33009833097457886,
+      "presence_tp": 1,
+      "presence_fp": 5,
+      "presence_fn": 3,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-2.09990095195896 1.85507614919562]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "room08-take1",
+      "room_id": "room08",
+      "origin": "measured",
+      "device_config_id": "laptop-2",
+      "calibration": {
+        "mode": "covered",
+        "id": "laptop-2-cloth",
+        "version": "covered-excerpt-v1",
+        "method": "Tapered matched sweep excerpt; subtract covered dB",
+        "settings": "Corresponding uploaded mono sweep and covered take; speaker routing, gain and lid not supplied",
+        "propagation": "Treat covered response as empirical speaker-mic reference"
+      },
+      "pillar_present": true,
+      "angle_mae_deg": 16.179603786681596,
+      "plane_offset_mae_m": 1.0640326257228245,
+      "wall_count_error": 4,
+      "height_error_m": 0.010805386486940627,
+      "presence_tp": 3,
+      "presence_fp": 1,
+      "presence_fn": 5,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.82747489535906 1.35659306746171]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak1_Mic1",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.5667436018043097,
+      "plane_offset_mae_m": 0.19991282820701595,
+      "wall_count_error": 0,
+      "height_error_m": 0.2809619963169099,
+      "presence_tp": 2,
+      "presence_fp": 2,
+      "presence_fn": 2,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.93291657423452 1.48296008456321]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak1_Mic2",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 6.337258628035942,
+      "plane_offset_mae_m": 0.1733955860137939,
+      "wall_count_error": 0,
+      "height_error_m": 0.27837747931480417,
+      "presence_tp": 2,
+      "presence_fp": 2,
+      "presence_fn": 2,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.87701559221097 1.3696216929227]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak1_Mic3",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 9.098995838122342,
+      "plane_offset_mae_m": 0.314254355430603,
+      "wall_count_error": 1,
+      "height_error_m": 0.47735554575920114,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-2.30481729776495 2.30197329542019]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak2_Mic1",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 2.901880663131842,
+      "plane_offset_mae_m": 0.19897646903991695,
+      "wall_count_error": 1,
+      "height_error_m": 0.507476993277669,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.67217478717008 1.74420235255455]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak2_Mic2",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.3053656583036837,
+      "plane_offset_mae_m": 0.19338108301162715,
+      "wall_count_error": 1,
+      "height_error_m": 0.18923582965508112,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-42.8248208736211 -1.49201298359561]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2b_Speak2_Mic3",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 1.930075733782303,
+      "plane_offset_mae_m": 0.16762010455131526,
+      "wall_count_error": 1,
+      "height_error_m": 0.3468134779483081,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.83632146228429 1.58709312764202]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak1_Mic1",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.348400986949861,
+      "plane_offset_mae_m": 0.20254991650581355,
+      "wall_count_error": 1,
+      "height_error_m": 0.561588639765978,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.75499911458823 1.76200574093835]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak1_Mic2",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.214606195883505,
+      "plane_offset_mae_m": 0.14192585349082942,
+      "wall_count_error": 1,
+      "height_error_m": 0.20602325201034555,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.58817269648485 -1.32508322978428]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak1_Mic3",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 23.01517094142946,
+      "plane_offset_mae_m": 0.2674972236156463,
+      "wall_count_error": 1,
+      "height_error_m": 0.3079292256385089,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": true,
+      "invalid_reason": null,
+      "footprint_iou": 0.23378081574475337,
+      "footprint_iou_all": 0.23378081574475337
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak2_Mic1",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 2.0630854638477207,
+      "plane_offset_mae_m": 0.16087870001792903,
+      "wall_count_error": 0,
+      "height_error_m": 0.4779034721665085,
+      "presence_tp": 2,
+      "presence_fp": 2,
+      "presence_fn": 2,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.72976741633923 1.57542549869451]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak2_Mic2",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 2.918876984835956,
+      "plane_offset_mae_m": 0.2068019032478332,
+      "wall_count_error": 0,
+      "height_error_m": 0.3114202696830035,
+      "presence_tp": 2,
+      "presence_fp": 2,
+      "presence_fn": 2,
+      "valid": false,
+      "invalid_reason": "footprint vertices must be counterclockwise",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "rochester:Room002:Room2a_Speak2_Mic3",
+      "room_id": "rochester:Room002",
+      "origin": "imported-rir",
+      "device_config_id": "rochester",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 0.8530499288437392,
+      "plane_offset_mae_m": 0.2198113918304443,
+      "wall_count_error": 1,
+      "height_error_m": 0.33806078545749196,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.87128237673807 -1.55260899741068]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S000_R000",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 5.071543513114039,
+      "plane_offset_mae_m": 0.27443238306045536,
+      "wall_count_error": 1,
+      "height_error_m": 0.16562220160281793,
+      "presence_tp": 3,
+      "presence_fp": 0,
+      "presence_fn": 1,
+      "valid": true,
+      "invalid_reason": null,
+      "footprint_iou": 0.08177876264549724,
+      "footprint_iou_all": 0.08177876264549724
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0015_R0020",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 3.1883827762299846,
+      "plane_offset_mae_m": 0.2425724487304688,
+      "wall_count_error": 0,
+      "height_error_m": 0.16109676132342354,
+      "presence_tp": 3,
+      "presence_fp": 1,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.71064137388629 1.54472938198714]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0020_R0032",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 5.425148975242013,
+      "plane_offset_mae_m": 0.20244886755943303,
+      "wall_count_error": 1,
+      "height_error_m": 0.05857710944852368,
+      "presence_tp": 3,
+      "presence_fp": 2,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.74175045695199 1.69846978681298]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0026_R0043",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 1.873315665874425,
+      "plane_offset_mae_m": 0.20591615843772892,
+      "wall_count_error": 0,
+      "height_error_m": 0.30885965641951696,
+      "presence_tp": 3,
+      "presence_fp": 1,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.72778269816028 1.47945175295358]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0032_R000",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 4.313689952047563,
+      "plane_offset_mae_m": 0.21675565052032475,
+      "wall_count_error": 1,
+      "height_error_m": 0.16982401008150116,
+      "presence_tp": 3,
+      "presence_fp": 0,
+      "presence_fn": 1,
+      "valid": true,
+      "invalid_reason": null,
+      "footprint_iou": 0.03280808296159742,
+      "footprint_iou_all": 0.03280808296159742
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0038_R0020",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 4.424920283668481,
+      "plane_offset_mae_m": 0.19135309743881235,
+      "wall_count_error": 0,
+      "height_error_m": 0.013809727825136342,
+      "presence_tp": 3,
+      "presence_fp": 1,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "invalid footprint: Self-intersection[-1.69759594279268 1.66965233102519]",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0043_R0032",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 2.801989315848532,
+      "plane_offset_mae_m": 0.20886930036544804,
+      "wall_count_error": 1,
+      "height_error_m": 0.3097605540826036,
+      "presence_tp": 3,
+      "presence_fp": 0,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "footprint vertices must be counterclockwise",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    },
+    {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0049_R0043",
+      "room_id": "acousticrooms:MeetingRoom_idx_0",
+      "origin": "imported-rir",
+      "device_config_id": "acousticrooms",
+      "calibration": {
+        "mode": "covered",
+        "version": "covered-excerpt-v1",
+        "method": "published RIR (room-only response combined with covered-corrected laptop spectra)"
+      },
+      "pillar_present": false,
+      "angle_mae_deg": 1.4958677792032564,
+      "plane_offset_mae_m": 0.1554055135250092,
+      "wall_count_error": 1,
+      "height_error_m": 0.25977295482894913,
+      "presence_tp": 3,
+      "presence_fp": 0,
+      "presence_fn": 1,
+      "valid": false,
+      "invalid_reason": "footprint vertices must be counterclockwise",
+      "footprint_iou": null,
+      "footprint_iou_all": 0.0
+    }
+  ],
+  "physics_examples_seen": 2,
+  "valid_only": {
+    "room_count": 2,
+    "measurement_count": 3,
+    "aggregate_room_macro": {
+      "angle_mae_deg": 13.853893837005131,
+      "plane_offset_mae_m": 0.2565456202030182,
+      "wall_count_error": 1.0,
+      "height_error_m": 0.23782616574033422,
+      "footprint_iou_all": 0.14553711927415036,
+      "validity_rate": 1.0,
+      "footprint_iou_valid": 0.14553711927415036,
+      "presence_precision": 0.8,
+      "presence_recall": 0.75,
+      "presence_f1": 0.7619047619047619,
+      "wall_plane_error": 1.2242630857160806
+    },
+    "per_room": {
+      "acousticrooms:MeetingRoom_idx_0": {
+        "angle_mae_deg": 4.692616732580801,
+        "plane_offset_mae_m": 0.24559401679039006,
+        "wall_count_error": 1.0,
+        "height_error_m": 0.16772310584215955,
+        "footprint_iou_all": 0.057293422803547336,
+        "takes": 2,
+        "valid_takes": 2,
+        "validity_rate": 1.0,
+        "footprint_iou_valid": 0.057293422803547336,
+        "presence_precision": 1.0,
+        "presence_recall": 0.75,
+        "presence_f1": 0.8571428571428571,
+        "wall_plane_error": 0.8880758780074057
+      },
+      "rochester:Room002": {
+        "angle_mae_deg": 23.01517094142946,
+        "plane_offset_mae_m": 0.2674972236156463,
+        "wall_count_error": 1.0,
+        "height_error_m": 0.3079292256385089,
+        "footprint_iou_all": 0.23378081574475337,
+        "takes": 1,
+        "valid_takes": 1,
+        "validity_rate": 1.0,
+        "footprint_iou_valid": 0.23378081574475337,
+        "presence_precision": 0.6,
+        "presence_recall": 0.75,
+        "presence_f1": 0.6666666666666666,
+        "wall_plane_error": 1.5604502934247555
+      }
+    }
+  },
+  "artifacts": {
+    "best-valid": {
+      "measurement_id": "rochester:Room002:Room2a_Speak1_Mic3",
+      "geometry_svg": "best-valid-geometry.svg",
+      "spectrum_svg": "best-valid-spectrum.svg",
+      "spectrum_limitations": [
+        "No approved pose for simulation"
+      ]
+    },
+    "lowest-iou-valid": {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S0032_R000",
+      "geometry_svg": "lowest-iou-valid-geometry.svg",
+      "spectrum_svg": "lowest-iou-valid-spectrum.svg",
+      "spectrum_limitations": []
+    },
+    "invalid": {
+      "measurement_id": "room02-take1",
+      "geometry_svg": "invalid-geometry.svg",
+      "spectrum_svg": "invalid-spectrum.svg",
+      "spectrum_limitations": [
+        "No valid predicted shell to simulate"
+      ]
+    }
+  },
+  "room_artifacts": {
+    "acousticrooms:MeetingRoom_idx_0": {
+      "measurement_id": "acousticrooms:MeetingRoom_idx_0:S000_R000",
+      "geometry_svg": "room-acousticrooms_MeetingRoom_idx_0-geometry.svg",
+      "spectrum_svg": "room-acousticrooms_MeetingRoom_idx_0-spectrum.svg",
+      "spectrum_limitations": []
+    },
+    "rochester:Room002": {
+      "measurement_id": "rochester:Room002:Room2a_Speak1_Mic3",
+      "geometry_svg": "room-rochester_Room002-geometry.svg",
+      "spectrum_svg": "room-rochester_Room002-spectrum.svg",
+      "spectrum_limitations": [
+        "No approved pose for simulation"
+      ]
+    },
+    "room02": {
+      "measurement_id": "room02-take1",
+      "geometry_svg": "room-room02-geometry.svg",
+      "spectrum_svg": "room-room02-spectrum.svg",
+      "spectrum_limitations": [
+        "No valid predicted shell to simulate"
+      ]
+    },
+    "room08": {
+      "measurement_id": "room08-take1",
+      "geometry_svg": "room-room08-geometry.svg",
+      "spectrum_svg": "room-room08-spectrum.svg",
+      "spectrum_limitations": [
+        "No valid predicted shell to simulate"
+      ]
+    }
+  },
+  "device_config_ids": [
+    "acousticrooms",
+    "laptop-1",
+    "laptop-2",
+    "rochester"
+  ],
+  "calibration_signature": [
+    "covered",
+    "covered-excerpt-v1"
+  ]
+}

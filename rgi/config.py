@@ -22,9 +22,9 @@ class TrainingConfig:
     physics_batch_size: int = 2
     physics_every_steps: int = 1
     cpu_threads: int = 2
-    threshold_min: float = 0.2
-    threshold_max: float = 0.8
-    threshold_count: int = 13
+    threshold_min: float = 0.55
+    threshold_max: float = 0.55
+    threshold_count: int = 1
 
     def __post_init__(self):
         if not (self.epochs >= 1 and self.batch_size >= 1 and self.learning_rate > 0

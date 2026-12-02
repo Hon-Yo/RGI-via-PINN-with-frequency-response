@@ -202,7 +202,7 @@ def plot_spectrum(path, example, shell, audio, simulator):
                 continue
             try:
                 magnitude = simulated_magnitude(room, example.pose, feature, audio, simulator)
-            except ValueError as exc:
+            except (ValueError, RuntimeError) as exc:
                 failures.append(f"{label}: {exc}")
             else:
                 axes.plot(grid, np.where(mask, magnitude, np.nan), label=f"ISM: {label}", alpha=0.8)
